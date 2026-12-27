@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report an Ad · Animals Pang</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203943;background:#fff8ec;font:17px/1.6 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px 5% 60px}nav{display:flex;gap:16px;flex-wrap:wrap;font-weight:650;font-size:15px}a{color:#006961;text-underline-offset:4px}header{margin:36px 0 22px;border-left:6px solid #ec8751;padding-left:18px}header strong{color:#006961;letter-spacing:.12em;text-transform:uppercase;font-size:14px}h1,h2{line-height:1.2;letter-spacing:-.03em}h1{font-size:clamp(32px,6vw,46px);margin:.2em 0}h2{font-size:22px;margin:1.5em 0 .4em}p{margin:.6em 0 1em}section{background:white;border:1px solid #eadfcc;border-radius:22px;padding:clamp(16px,4vw,32px);overflow-wrap:anywhere}section>:first-child{margin-top:0}label{display:block;font-weight:650;margin:18px 0 6px}input,textarea,select,button{font:inherit;padding:12px;border-radius:12px;border:1px solid #829894;width:100%;background:white;color:inherit}button{margin-top:14px;background:#006961;color:white;cursor:pointer;font-weight:bold}button+button{color:#006961;background:white}small{display:block;margin-top:16px}footer{margin-top:24px;font-size:15px}
+</style></head><body><main>
+<nav><a href="./">All games</a><a href="animals-pang-privacy-policy.html">Privacy Policy</a><a href="animals-pang-report-ad.html">Report an Ad</a></nav>
+<header><strong>Animals Pang</strong><h1>Report an Ad</h1></header>
+<section><p>Did you see a harmful, misleading or inappropriate ad in Animals Pang? You can report it without tapping the ad.</p>
+<p>Complete the form, then review and send the draft in your email app. Nothing is submitted automatically. Your email address and message will go to <a href="mailto:liuxiaomingsky@163.com">liuxiaomingsky@163.com</a>.</p>
+<form id="report">
+<label for="issue">What was wrong?</label>
+<select id="issue" required><option value="">Choose a reason</option><option>Inappropriate content</option><option>Misleading offer or scam</option><option>Forced redirect or download</option><option>Ad could not be closed</option><option>Privacy concern</option><option>Other issue</option></select>
+<label for="details">Describe the ad and what happened</label>
+<textarea id="details" rows="5" required maxlength="600" placeholder="Include the advertiser or product if you remember it."></textarea>
+<label for="when">Date, time and time zone (optional)</label><input id="when" maxlength="60">
+<label for="device">Device and iOS version (optional)</label><input id="device" maxlength="60">
+<small>Please omit private details, passwords and payment information. If helpful, attach a screenshot with personal information removed in your email app.</small>
+<button type="submit">Open email draft</button>
+<button type="button" id="copy">Copy report for webmail</button>
+<p role="status" id="status"></p>
+<div id="fallback" hidden><label for="summary">Report text</label><textarea readonly rows="7" id="summary"></textarea></div>
+</form>
+<p>If no draft opens, copy the report and email it to <strong>liuxiaomingsky@163.com</strong> with the subject “Animals Pang ad report”.</p>
+<script>
+const el = id => document.getElementById(id);
+const form = el('report');
+function prepare(){
+ const details = el('details');
+ details.setCustomValidity(details.value.trim() ? '' : 'Please describe the ad.');
+ if(!form.reportValidity()) return;
+ const text = ['Animals Pang ad report',el('issue').value,details.value.trim(),el('when').value.trim(),el('device').value.trim()].filter(Boolean).join('\r\n');
+ el('summary').value=text;
+ el('fallback').hidden=false;
+ return text;
+}
+form.oninput=()=>{el('details').setCustomValidity('');el('fallback').hidden=true;el('status').textContent=''};
+form.onsubmit=event=>{
+ event.preventDefault();
+ const text=prepare(); if(!text)return;
+ el('status').textContent='Send the draft in your email app to finish. If it did not open, copy the text below.';
+ location.href='mailto:liuxiaomingsky@163.com?subject=Animals%20Pang%20ad%20report&body='+encodeURIComponent(text);
+};
+el('copy').onclick=async()=>{
+ const text=prepare(); if(!text)return;
+ try{await navigator.clipboard.writeText(text);el('status').textContent='Copied. Paste into an email and send it to liuxiaomingsky@163.com.'}
+ catch{el('summary').select();el('status').textContent='Copy the selected text and email it to liuxiaomingsky@163.com.'}
+};
+</script></section>
+<footer>Animals Pang · Liu Xiaoming · <a href="mailto:liuxiaomingsky@163.com">liuxiaomingsky@163.com</a></footer>
+</main></body></html>
